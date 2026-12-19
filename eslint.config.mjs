@@ -52,7 +52,6 @@ export default defineConfig([
       "@typescript-eslint/no-var-requires": "off",
       "@typescript-eslint/ban-ts-comment": "off",
       "@typescript-eslint/no-non-null-assertion": "off",
-      "react-hooks/set-state-in-effect": "off",
       "react-hooks/static-components": "off",
     },
   },
