@@ -13,7 +13,7 @@ import siteMetadata from "@/data/siteMetadata";
 import { titleCase } from "@/lib/utils/titles";
 import { localToUtcDate } from "@/lib/utils/formatDate";
 
-import { sortedBlogs, authors } from "@/data/generated";
+import { allBlogs, authors } from "@/data/content";
 import generateRss from "@/lib/generate-rss";
 
 interface Params {
@@ -28,18 +28,18 @@ const Post = async (props: PostProps) => {
   const params = await props.params;
   const slug = params.slug.join("/");
 
-  const postIndex = sortedBlogs.findIndex((p) => p.slug === slug);
+  const postIndex = allBlogs.findIndex((p) => p.slug === slug);
 
   if (postIndex < 0) notFound();
 
-  const post = sortedBlogs[postIndex];
+  const post = allBlogs[postIndex];
 
   const { filePath, date, updated, title, tags, draft } = post;
 
   if (draft) notFound();
 
-  const prevPost = sortedBlogs[postIndex + 1] || null;
-  const nextPost = sortedBlogs[postIndex - 1] || null;
+  const prevPost = allBlogs[postIndex + 1] || null;
+  const nextPost = allBlogs[postIndex - 1] || null;
 
   return (
     <Page
@@ -63,7 +63,7 @@ const Post = async (props: PostProps) => {
           <div className="divide-y divide-light-200 pb-8 dark:divide-dark-700 xl:grid xl:grid-cols-4 xl:gap-x-6 xl:divide-y-0">
             <div className="divide-y divide-light-200 dark:divide-dark-700 xl:col-span-3 xl:row-span-2 xl:pb-0">
               <div className="prose max-w-none py-8 dark:prose-dark">
-                <MdxRenderer code={post.body.code} toc={post.toc} />
+                <MdxRenderer filePath={filePath} toc={post.toc} />
               </div>
               <div className="pt-4 text-center">
                 <Comments />
@@ -134,19 +134,19 @@ export default Post;
 
 export const generateStaticParams = (): Params[] => {
   // Write rss TODO: Do this somewhere else
-  if (sortedBlogs.length > 0) {
-    const rss = generateRss(sortedBlogs);
+  if (allBlogs.length > 0) {
+    const rss = generateRss(allBlogs);
     fs.writeFileSync("./public/feed.xml", rss);
   }
 
-  return sortedBlogs.map(({ slug }) => ({
+  return allBlogs.map(({ slug }) => ({
     slug: slug.split("/"),
   }));
 };
 
 export const generateMetadata = async (props: PostProps): Promise<Metadata> => {
   const params = await props.params;
-  const post = sortedBlogs.find((p) => p.slug === params.slug.join("/"));
+  const post = allBlogs.find((p) => p.slug === params.slug.join("/"));
 
   if (!post) return {};
 

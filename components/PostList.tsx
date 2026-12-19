@@ -1,5 +1,5 @@
 import { ArrowRightIcon } from "@heroicons/react/24/solid";
-import { Blog } from "contentlayer/generated";
+import { Blog } from "@/data/content";
 import formatDate from "@/lib/utils/formatDate";
 import Link from "@/components/Link";
 import SubsectionTitle from "@/components/SubsectionTitle";

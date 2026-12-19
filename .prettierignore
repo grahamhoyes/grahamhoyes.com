@@ -2,4 +2,3 @@
 out/
 .vercel/
 data/**/*.mdx
-.contentlayer/

@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { allAuthors } from "contentlayer/generated";
+import { allAuthors } from "@/data/content";
 
 import Image from "@/components/Image";
 import SocialIcon from "@/components/social-icons";
@@ -39,7 +39,7 @@ const About = () => {
           </div>
         </div>
         <div className="prose max-w-none dark:prose-dark lg:col-span-2">
-          <MdxRenderer code={author.body.code} />
+          <MdxRenderer filePath={author.filePath} />
         </div>
       </div>
     </Page>

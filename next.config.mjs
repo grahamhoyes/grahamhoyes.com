@@ -1,10 +1,60 @@
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const withBundleAnalyzer = require("@next/bundle-analyzer")({
+import path from "node:path";
+
+import createBundleAnalyzer from "@next/bundle-analyzer";
+import createMDX from "@next/mdx";
+
+// Remark packages
+import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import {
+  remarkExtractFrontmatter,
+  remarkCodeTitles,
+  remarkImgToJsx,
+} from "pliny/mdx-plugins/index.js";
+
+// Rehype packages
+import rehypeSlug from "rehype-slug";
+import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import rehypeKatex from "rehype-katex";
+import rehypeCitation from "rehype-citation";
+import rehypePrismPlus from "rehype-prism-plus";
+import rehypePresetMinify from "rehype-preset-minify";
+
+const withBundleAnalyzer = createBundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
 });
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const { withContentlayer } = require("next-contentlayer2");
+const withMDX = createMDX({
+  extension: /\.(md|mdx)$/,
+  options: {
+    // Treat .md files as MDX too
+    format: "mdx",
+    remarkPlugins: [
+      // Parses frontmatter so that it isn't rendered as content
+      remarkFrontmatter,
+      // Makes frontmatter available to rehype-citation
+      remarkExtractFrontmatter,
+      remarkGfm,
+      remarkCodeTitles,
+      remarkMath,
+      remarkImgToJsx,
+    ],
+    rehypePlugins: [
+      rehypeSlug,
+      [
+        rehypeAutolinkHeadings,
+        {
+          behavior: "append",
+        },
+      ],
+      rehypeKatex,
+      [rehypeCitation, { path: path.join(process.cwd(), "data") }],
+      [rehypePrismPlus, { ignoreMissing: true }],
+      rehypePresetMinify,
+    ],
+  },
+});
 
 // You might need to insert additional domains in script-src if you are using external services
 const ContentSecurityPolicy = `
@@ -61,8 +111,8 @@ const securityHeaders = [
 /**
  * @type {import('next').NextConfig}
  **/
-module.exports = () => {
-  const plugins = [withContentlayer, withBundleAnalyzer];
+const config = () => {
+  const plugins = [withMDX, withBundleAnalyzer];
 
   /**
    * @type {import('next').NextConfig}
@@ -93,7 +143,13 @@ module.exports = () => {
       return config;
     },
     agentRules: false,
+    experimental: {
+      agentUpgrade: false,
+      agentFeedback: false,
+    },
   };
 
   return plugins.reduce((cfg, plugin) => plugin(cfg), nextConfig);
 };
+
+export default config;

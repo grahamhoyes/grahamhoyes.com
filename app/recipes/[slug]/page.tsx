@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { sortedRecipes, authors } from "@/data/generated";
+import { allRecipes, authors } from "@/data/content";
 import Link from "@/components/Link";
 import MdxRenderer from "@/components/Mdx";
 import Page from "@/components/Page";
@@ -20,7 +20,7 @@ interface RecipeProps {
 
 const Recipe = async (props: RecipeProps) => {
   const params = await props.params;
-  const recipe = sortedRecipes.find((recipe) => recipe.slug === params.slug);
+  const recipe = allRecipes.find((recipe) => recipe.slug === params.slug);
 
   if (!recipe) notFound();
 
@@ -50,7 +50,7 @@ const Recipe = async (props: RecipeProps) => {
         {/* Content */}
         <div className="prose min-h-[800px] max-w-none pt-6 text-base prose-ul:pl-5 dark:prose-dark lg:divide-y-0">
           <div className="lg:grid lg:grid-cols-3 lg:gap-8">
-            <MdxRenderer code={recipe.body.code} />
+            <MdxRenderer filePath={recipe.filePath} />
           </div>
         </div>
 
@@ -78,7 +78,7 @@ const Recipe = async (props: RecipeProps) => {
 export default Recipe;
 
 export const generateStaticParams = (): Params[] => {
-  return sortedRecipes.map(({ slug }) => ({
+  return allRecipes.map(({ slug }) => ({
     slug,
   }));
 };
@@ -87,7 +87,7 @@ export const generateMetadata = async (
   props: RecipeProps,
 ): Promise<Metadata> => {
   const params = await props.params;
-  const recipe = sortedRecipes.find((recipe) => recipe.slug === params.slug);
+  const recipe = allRecipes.find((recipe) => recipe.slug === params.slug);
 
   if (!recipe) return {};
 

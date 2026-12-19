@@ -13,7 +13,6 @@
 /out/
 public/sitemap.xml
 .vercel
-.contentlayer
 next-env.d.ts
 
 # production

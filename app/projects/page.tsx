@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { allProjects, Project } from "contentlayer/generated";
+import { allProjects, Project } from "@/data/content";
 import Card from "@/components/Card";
 import { MdxRenderer } from "@/components/Mdx";
 import Page from "@/components/Page";
@@ -20,7 +20,7 @@ const ProjectCard = (project: Project) => {
       linkText={project.linkText}
     >
       <div className="prose text-gray-600 dark:prose-dark dark:text-gray-300">
-        <MdxRenderer code={project.body.code} />
+        <MdxRenderer filePath={project.filePath} />
       </div>
     </Card>
   );

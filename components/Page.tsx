@@ -6,7 +6,7 @@ import formatDate from "@/lib/utils/formatDate";
 import Link from "@/components/Link";
 import Image from "@/components/Image";
 import { titleCase } from "@/lib/utils/titles";
-import { authors } from "@/data/generated";
+import { authors } from "@/data/content";
 
 interface Chip {
   name: string;

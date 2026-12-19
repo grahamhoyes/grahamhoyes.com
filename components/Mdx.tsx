@@ -1,45 +1,26 @@
-import { useMDXComponent } from "next-contentlayer2/hooks";
-import { MDXComponents } from "mdx/types";
-import Image from "./Image";
-import CustomLink from "./Link";
-import TOCInline from "./TOCInline";
-import Pre from "./Pre";
-
-// Default component overrides
-export const defaultMdxComponents: MDXComponents = {
-  Image,
-  TOCInline,
-  a: CustomLink,
-  pre: Pre,
-};
+import type { MDXComponents, MDXContent } from "mdx/types";
 
 interface MDXRendererProps {
-  // MDX source code as bundled javascript
-  code: string;
+  // Path of the MDX file, relative to the data directory
+  filePath: string;
   // Additional component overrides for customizing rendered output
   components?: MDXComponents;
-  // Any other props the layout requires
+  // Any other props the content requires
   [key: string]: unknown;
 }
 
 /**
- * MDX render
- *
- * Given the MDX source as bundled javascript, get a memoized component
+ * Render an MDX file from the data directory
  */
-export const MdxRenderer = ({
-  code,
-  components,
-  ...rest
-}: MDXRendererProps) => {
-  const Component = useMDXComponent(code);
-
-  return (
-    <Component
-      components={{ ...defaultMdxComponents, ...components }}
-      {...rest}
-    />
+export const MdxRenderer = async ({ filePath, ...props }: MDXRendererProps) => {
+  // webpack compiles every file that this import could match, except for those
+  // starting with a dot, which are unpublished
+  const { default: Content }: { default: MDXContent } = await import(
+    /* webpackInclude: /\.mdx?$/ */
+    `../data/${filePath}`
   );
+
+  return <Content {...props} />;
 };
 
 export default MdxRenderer;

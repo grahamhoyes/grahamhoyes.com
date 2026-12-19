@@ -1,5 +1,5 @@
 import { CardList } from "./RecipeCard";
-import { Recipe } from "contentlayer/generated";
+import { Recipe } from "@/data/content";
 import Link from "next/link";
 import SectionTitle from "@/components/SectionTitle";
 
