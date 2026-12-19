@@ -1,4 +1,4 @@
-import { TocItem } from "pliny/mdx-plugins/remark-toc-headings";
+import { TocItem } from "pliny/mdx-plugins/remark-toc-headings.js";
 
 interface TOCInlineProps {
   toc: TocItem[];

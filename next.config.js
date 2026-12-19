@@ -70,9 +70,6 @@ module.exports = () => {
   const nextConfig = {
     reactStrictMode: true,
     pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
-    eslint: {
-      dirs: ["pages", "components", "lib", "layouts", "scripts"],
-    },
     output: "export",
     images: {
       // Using cloudflare pages, we don't have the nextjs image api
@@ -95,6 +92,7 @@ module.exports = () => {
 
       return config;
     },
+    agentRules: false,
   };
 
   return plugins.reduce((cfg, plugin) => plugin(cfg), nextConfig);
