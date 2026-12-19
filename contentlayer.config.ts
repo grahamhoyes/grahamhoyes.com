@@ -116,6 +116,16 @@ export default makeSource({
   documentTypes: [Blog, Project, Author, Recipe],
   mdx: {
     cwd: root,
+    // Imports in MDX files are normally bundled into the compiled MDX, which
+    // loses the "use client" boundary and breaks stateful components. Modules
+    // listed here are instead read from variables provided by components/Mdx.tsx
+    globals: {
+      "components/RecipeYield": {
+        varName: "RecipeYieldModule",
+        namedExports: ["RecipeYield", "Scaled", "YieldToggle"],
+        defaultExport: false,
+      },
+    },
     remarkPlugins: [
       remarkExtractFrontmatter,
       remarkGfm,

@@ -4,6 +4,7 @@ import Image from "./Image";
 import CustomLink from "./Link";
 import TOCInline from "./TOCInline";
 import Pre from "./Pre";
+import { RecipeYield, Scaled, YieldToggle } from "./RecipeYield";
 
 // Default component overrides
 export const defaultMdxComponents: MDXComponents = {
@@ -11,6 +12,12 @@ export const defaultMdxComponents: MDXComponents = {
   TOCInline,
   a: CustomLink,
   pre: Pre,
+};
+
+// Values for the modules listed under `globals` in contentlayer.config.ts.
+// Defined at module level to keep the reference stable for memoization.
+const mdxGlobals = {
+  RecipeYieldModule: { RecipeYield, Scaled, YieldToggle },
 };
 
 interface MDXRendererProps {
@@ -32,7 +39,7 @@ export const MdxRenderer = ({
   components,
   ...rest
 }: MDXRendererProps) => {
-  const Component = useMDXComponent(code);
+  const Component = useMDXComponent(code, mdxGlobals);
 
   return (
     <Component
