@@ -63,7 +63,7 @@ const Post = async (props: PostProps) => {
           <div className="divide-y divide-light-200 pb-8 dark:divide-dark-700 xl:grid xl:grid-cols-4 xl:gap-x-6 xl:divide-y-0">
             <div className="divide-y divide-light-200 dark:divide-dark-700 xl:col-span-3 xl:row-span-2 xl:pb-0">
               <div className="prose max-w-none py-8 dark:prose-dark">
-                <MdxRenderer filePath={filePath} toc={post.toc} />
+                <MdxRenderer filePath={filePath} />
               </div>
               <div className="pt-4 text-center">
                 <Comments />

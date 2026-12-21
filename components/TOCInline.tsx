@@ -1,4 +1,10 @@
-import type { TocItem } from "@/lib/mdx/toc";
+// A heading, as exported by lib/mdx/rehype-toc.mjs
+export interface TocItem {
+  value: string;
+  // Link to the heading, "#heading-id"
+  url: string;
+  depth: number;
+}
 
 interface TOCInlineProps {
   toc: TocItem[];
@@ -37,8 +43,8 @@ const TOCInline = ({
     <ul>
       {filteredToc.map((heading) => (
         <li
-          key={heading.value}
-          className={`${heading.depth >= indentDepth && "ml-6"}`}
+          key={heading.url}
+          className={heading.depth >= indentDepth ? "ml-6" : undefined}
         >
           <a href={heading.url}>{heading.value}</a>
         </li>

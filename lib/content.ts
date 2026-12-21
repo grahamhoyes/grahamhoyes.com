@@ -1,13 +1,11 @@
 import matter from "gray-matter";
 
-import { extractToc, type Toc } from "@/lib/mdx/toc";
-
 // Source of every content file, by project-absolute path. Importing them
 // rather than reading from disk enables hot-reload in development.
 const sources = import.meta.glob<string>("/data/**/*.{md,mdx}", {
-  // A Turbopack rule in next.config.mjs exports the raw text (for frontmatter
-  // and TOC) for imports with the `?raw` query. Without it, the MDX loader
-  // would compile each file into a component.
+  // A Turbopack rule in next.config.mjs exports the raw text (for frontmatter)
+  // for imports with the `?raw` query. Without it, the MDX loader would
+  // compile each file into a component.
   query: "?raw",
   import: "default",
   eager: true,
@@ -44,7 +42,6 @@ interface DocumentFields {
   path: string;
   // Path relative to the data directory, "blog/nested/post.mdx"
   filePath: string;
-  toc: Toc;
 }
 
 type Document<S extends Schema> = Frontmatter<S> & DocumentFields;
@@ -136,7 +133,6 @@ const loadDocument = <S extends Schema>(
     slug: docPath.replace(/^.+?\//, ""),
     path: docPath,
     filePath,
-    toc: extractToc(file.content),
   };
 };
 
