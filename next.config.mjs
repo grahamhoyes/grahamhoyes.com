@@ -1,58 +1,15 @@
 import path from "node:path";
 
-import createBundleAnalyzer from "@next/bundle-analyzer";
 import createMDX from "@next/mdx";
-
-// Remark packages
-import remarkFrontmatter from "remark-frontmatter";
-import remarkGfm from "remark-gfm";
-import remarkMath from "remark-math";
-import {
-  remarkExtractFrontmatter,
-  remarkCodeTitles,
-  remarkImgToJsx,
-} from "pliny/mdx-plugins/index.js";
-
-// Rehype packages
-import rehypeSlug from "rehype-slug";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypeKatex from "rehype-katex";
-import rehypeCitation from "rehype-citation";
-import rehypePrismPlus from "rehype-prism-plus";
-import rehypePresetMinify from "rehype-preset-minify";
-
-const withBundleAnalyzer = createBundleAnalyzer({
-  enabled: process.env.ANALYZE === "true",
-});
 
 const withMDX = createMDX({
   extension: /\.(md|mdx)$/,
   options: {
     // Treat .md files as MDX too
     format: "mdx",
-    remarkPlugins: [
-      // Parses frontmatter so that it isn't rendered as content
-      remarkFrontmatter,
-      // Makes frontmatter available to rehype-citation
-      remarkExtractFrontmatter,
-      remarkGfm,
-      remarkCodeTitles,
-      remarkMath,
-      remarkImgToJsx,
-    ],
-    rehypePlugins: [
-      rehypeSlug,
-      [
-        rehypeAutolinkHeadings,
-        {
-          behavior: "append",
-        },
-      ],
-      rehypeKatex,
-      [rehypeCitation, { path: path.join(process.cwd(), "data") }],
-      [rehypePrismPlus, { ignoreMissing: true }],
-      rehypePresetMinify,
-    ],
+    // Turbopack can only pass plugins to the MDX loader by path, not as functions
+    remarkPlugins: [path.resolve("lib/mdx/remark-preset.mjs")],
+    rehypePlugins: [path.resolve("lib/mdx/rehype-preset.mjs")],
   },
 });
 
@@ -112,7 +69,7 @@ const securityHeaders = [
  * @type {import('next').NextConfig}
  **/
 const config = () => {
-  const plugins = [withMDX, withBundleAnalyzer];
+  const plugins = [withMDX];
 
   /**
    * @type {import('next').NextConfig}
@@ -134,18 +91,27 @@ const config = () => {
     //     },
     //   ];
     // },
-    webpack: (config) => {
-      config.module.rules.push({
-        test: /\.svg$/,
-        use: ["@svgr/webpack"],
-      });
-
-      return config;
+    turbopack: {
+      rules: {
+        "*.svg": {
+          loaders: ["@svgr/webpack"],
+          as: "*.js",
+        },
+        // Source text of content files, for lib/content.ts
+        "*.{md,mdx}": {
+          condition: { query: "?raw" },
+          type: "text",
+        },
+      },
     },
     agentRules: false,
     experimental: {
       agentUpgrade: false,
       agentFeedback: false,
+      // The build cache can't detect changes to the MDX plugins, because the MDX
+      // loader imports them from the paths above outside Turbopack. Changing the
+      // plugins could result in stale content if the cache is enabled.
+      turbopackFileSystemCacheForBuild: false,
     },
   };
 
