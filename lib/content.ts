@@ -1,9 +1,6 @@
 import matter from "gray-matter";
-import { remark } from "remark";
-import {
-  remarkTocHeadings,
-  type Toc,
-} from "pliny/mdx-plugins/remark-toc-headings.js";
+
+import { extractToc, type Toc } from "@/lib/mdx/toc";
 
 // Source of every content file, by project-absolute path. Importing them
 // rather than reading from disk enables hot-reload in development.
@@ -139,8 +136,7 @@ const loadDocument = <S extends Schema>(
     slug: docPath.replace(/^.+?\//, ""),
     path: docPath,
     filePath,
-    toc: remark().use(remarkTocHeadings).processSync(file.content).data
-      .toc as Toc,
+    toc: extractToc(file.content),
   };
 };
 
