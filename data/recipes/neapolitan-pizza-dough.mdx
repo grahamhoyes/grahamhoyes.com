@@ -8,18 +8,22 @@ description:
 categories: ["main", "baking"]
 activeTime: 30 min
 totalTime: 2 hours
+serves: "2"
 ---
 
 import { Ingredients, Steps } from "components/recipes";
+import { RecipeYield, Scaled, YieldToggle } from "components/RecipeYield";
+
+<RecipeYield base={4} defaultSelected={2} options={[2, 4]}>
 
 <Ingredients>
-    Makes: 4 pizzas
+    Makes: <YieldToggle unit="11-inch pizzas" />
 
-    - 640 g bread flour
+    - <Scaled amount={640} /> g bread flour
         - At least 12% protein
-    - 18 g salt
-    - 450 g lukewarm water
-    - 8 g yeast
+    - <Scaled amount={18} /> g salt
+    - <Scaled amount={450} /> g lukewarm water
+    - <Scaled amount={8} /> g yeast
 </Ingredients>
 
 <Steps>
@@ -32,7 +36,7 @@ import { Ingredients, Steps } from "components/recipes";
        up until just before it tears, then laying it back down over the rest. Rotate 90°, then repeat 3 more times.
     6. Wait another 30 minutes, then perform another stretch and fold. Repeat once more, for a total of 3 stretches and
        about an hour and a half of resting.
-    7. Divide the dough into 4 equal pieces, about 280 g each. Roll each into a tight ball by tucking the dough under
+    7. Divide the dough into <Scaled amount={4} /> equal pieces, about 280 g each. Roll each into a tight ball by tucking the dough under
        itself and pulling the outer side underneath and towards you on your work surface.
     8. Place the balls into individual well-oiled round containers and cover with an airtight lid.
     9. Place in the fridge for 4-7 days (ideally 7), without disturbing the dough.
@@ -59,3 +63,5 @@ import { Ingredients, Steps } from "components/recipes";
     5. Transfer the pizza to the oven, turn oven back to convect roast or bake mode, and bake for 5-7 minutes
        until desired done-ness is achieved.
 </Steps>
+
+</RecipeYield>
