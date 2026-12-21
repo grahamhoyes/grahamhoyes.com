@@ -23,8 +23,7 @@
       "@/css/*": ["./css/*"],
       "@/public/*": ["./public/*"],
       "app/*": ["./app/*"],
-      "components/*": ["./components/*"],
-      "contentlayer/generated": ["./.contentlayer/generated"]
+      "components/*": ["./components/*"]
     },
     "plugins": [
       {
@@ -38,7 +37,6 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".contentlayer/generated",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]

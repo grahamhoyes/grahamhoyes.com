@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { sortedBlogs } from "@/data/generated";
+import { allBlogs } from "@/data/content";
 import siteMetadata from "@/data/siteMetadata";
 import Page from "@/components/Page";
 
@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 };
 
 const Blog = () => {
-  const initialDisplayPosts = sortedBlogs.slice(0, POSTS_PER_PAGE);
+  const initialDisplayPosts = allBlogs.slice(0, POSTS_PER_PAGE);
   const pagination = {
     currentPage: 1,
-    totalPages: Math.ceil(sortedBlogs.length / POSTS_PER_PAGE),
+    totalPages: Math.ceil(allBlogs.length / POSTS_PER_PAGE),
   };
 
   return (

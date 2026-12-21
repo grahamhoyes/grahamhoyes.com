@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { sortedBlogs } from "@/data/generated";
+import { allBlogs } from "@/data/content";
 
 import PostList, { POSTS_PER_PAGE } from "@/components/PostList";
 
@@ -23,21 +23,21 @@ const BlogList = async (props: BlogListProps) => {
 
   const pageNumber = parseInt(page);
 
-  const posts = sortedBlogs.slice(
+  const posts = allBlogs.slice(
     POSTS_PER_PAGE * (pageNumber - 1),
     POSTS_PER_PAGE * pageNumber,
   );
 
   const pagination = {
     currentPage: pageNumber,
-    totalPages: Math.ceil(sortedBlogs.length / POSTS_PER_PAGE),
+    totalPages: Math.ceil(allBlogs.length / POSTS_PER_PAGE),
   };
 
   return <PostList posts={posts} pagination={pagination} />;
 };
 
 export const generateStaticParams = (): Params[] => {
-  const totalPages = Math.ceil(sortedBlogs.length / POSTS_PER_PAGE);
+  const totalPages = Math.ceil(allBlogs.length / POSTS_PER_PAGE);
   return Array.from({ length: totalPages }, (_, i) => ({
     page: (i + 1).toString(),
   }));

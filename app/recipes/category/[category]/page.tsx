@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 import {
-  sortedRecipes,
+  allRecipes,
   recipeCategories,
   recipeCategoryMap,
-} from "@/data/generated";
+} from "@/data/content";
 import ListPage from "@/app/recipes/ListPage";
 
 import { titleCase } from "@/lib/utils/titles";
@@ -29,7 +29,7 @@ const CategoryPage = async (props: CategoryPageProps) => {
   return (
     <ListPage
       name={categoryName}
-      recipes={sortedRecipes}
+      recipes={allRecipes}
       filterFunc={(recipe) =>
         recipe.categories.some((cat) => cat.toLowerCase() === categoryName)
       }

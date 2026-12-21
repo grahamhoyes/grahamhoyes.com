@@ -1,6 +1,6 @@
 import { CardList } from "./RecipeCard";
 import Pagination from "@/components/Pagination";
-import { Recipe } from "contentlayer/generated";
+import { Recipe } from "@/data/content";
 import { titleCase } from "@/lib/utils/titles";
 import Page from "@/components/Page";
 

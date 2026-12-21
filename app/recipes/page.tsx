@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { sortedRecipes, recipeCategories } from "@/data/generated";
+import { allRecipes, recipeCategories } from "@/data/content";
 import { CardList } from "./RecipeCard";
 import CategorySection from "./CategorySection";
 import Page from "@/components/Page";
@@ -24,7 +24,7 @@ const RecipesPage = () => {
       <section className="py-4">
         <SectionTitle>Recent Recipes</SectionTitle>
         <div className="mt-4">
-          <CardList recipes={sortedRecipes.slice(0, MAX_RECIPES)} />
+          <CardList recipes={allRecipes.slice(0, MAX_RECIPES)} />
         </div>
       </section>
 
@@ -32,7 +32,7 @@ const RecipesPage = () => {
         <CategorySection
           key={category}
           category={category}
-          recipes={sortedRecipes
+          recipes={allRecipes
             .filter((r) =>
               r.categories.some((c) => c.toLowerCase() === category),
             )

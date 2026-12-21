@@ -1,6 +1,6 @@
 import { escape } from "@/lib/utils/htmlEscaper";
 import siteMetadata from "@/data/siteMetadata";
-import { Blog } from "contentlayer/generated";
+import { Blog } from "@/data/content";
 
 const generateRssItem = (post: Blog) => `
   <item>

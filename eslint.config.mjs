@@ -16,12 +16,7 @@ const compat = new FlatCompat({
 });
 
 export default defineConfig([
-  globalIgnores([
-    "**/node_modules/",
-    "**/.contentlayer/",
-    "**/.next/",
-    "**/out/",
-  ]),
+  globalIgnores(["**/node_modules/", "**/.next/", "**/out/"]),
   ...nextCoreWebVitals,
   {
     extends: compat.extends(
@@ -52,7 +47,6 @@ export default defineConfig([
       "@typescript-eslint/no-var-requires": "off",
       "@typescript-eslint/ban-ts-comment": "off",
       "@typescript-eslint/no-non-null-assertion": "off",
-      "react-hooks/static-components": "off",
     },
   },
 ]);

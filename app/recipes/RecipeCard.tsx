@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Recipe } from "contentlayer/generated";
+import { Recipe } from "@/data/content";
 import { ArrowRightIcon } from "@heroicons/react/24/solid";
 import { ClockIcon } from "@heroicons/react/24/outline";
 

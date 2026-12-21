@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { sortedRecipes, recipeCategoryMap } from "@/data/generated";
+import { allRecipes, recipeCategoryMap } from "@/data/content";
 import ListPage from "@/app/recipes/ListPage";
 
 import { titleCase } from "@/lib/utils/titles";
@@ -27,7 +27,7 @@ const PaginatedCategoryPage = async (props: PaginatedCategoryPageProps) => {
   return (
     <ListPage
       name={categoryName}
-      recipes={sortedRecipes}
+      recipes={allRecipes}
       filterFunc={(recipe) =>
         recipe.categories.some((cat) => cat.toLowerCase() === categoryName)
       }
@@ -44,7 +44,7 @@ export const generateStaticParams = (): Params[] => {
   const params: { category: string; page: string }[] = [];
 
   for (const [slug, { category }] of recipeCategoryMap.entries()) {
-    const categoryRecipes = sortedRecipes.filter((recipe) =>
+    const categoryRecipes = allRecipes.filter((recipe) =>
       recipe.categories.some((cat) => cat.toLowerCase() === category),
     );
     const totalPages = Math.ceil(categoryRecipes.length / RECIPES_PER_PAGE);
