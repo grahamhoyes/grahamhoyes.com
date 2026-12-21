@@ -7,43 +7,11 @@ activeTime: 15 min
 totalTime: 45 min
 ---
 
-import { Ingredients, Steps } from "components/recipes";
+import { Ingredients, Steps, Variants, Variant } from "components/recipes";
 
 <Ingredients>
-    All recipes use 650 g chicken thighs
-
-    ## Honey Dijon
-
-    - 50 g water
-    - 50 g honey
-    - 50 g dijon mustard
-    - 30 g soy sauce
-    - 15 g olive oil
-    - 3 garlic cloves, crushed
-    - 2 g black pepper
-
-    ## Soy-Mirin
-
-    - 50 g water
-    - 125 g (1/2 cup) soy sauce
-    - 4 garlic cloves, crushed
-    - 1.5 tbsp ginger
-    - 4.5 tbsp mirin
-    - 1.5 tbsp brown sugar
-    - 1.5 tbsp rice vinegar
-    - 1.5 tsp sesame oil
-    - 15 g neutral oil
-
-    ## Honey Gochujang
-
-    - 50 g water
-    - 50 g honey
-    - 50 g gochujang
-    - 30 g soy sauce
-    - 20 g rice vinegar
-    - 10 g neutral oil
-    - 5 g toasted sesame oil
-    - 3 garlic cloves, crushed
+    - 650 g chicken thighs
+    - 1 marinade (see [below](#marinades))
 </Ingredients>
 
 <Steps>
@@ -54,3 +22,38 @@ import { Ingredients, Steps } from "components/recipes";
     5. Place chicken thighs on a foil-lined baking tray with room between them. Pour over extra marinade.
     6. Bake for 20-30 minutes, until thighs reach an internal temperature of 190 °F.
 </Steps>
+
+<Variants title="Marinades">
+    <Variant name="Honey Dijon">
+        - 50 g water
+        - 50 g honey
+        - 50 g dijon mustard
+        - 30 g soy sauce
+        - 15 g olive oil
+        - 3 garlic cloves, crushed
+        - 2 g black pepper
+    </Variant>
+
+    <Variant name="Soy-Mirin">
+        - 50 g water
+        - 125 g (1/2 cup) soy sauce
+        - 4 garlic cloves, crushed
+        - 1.5 tbsp ginger
+        - 4.5 tbsp mirin
+        - 1.5 tbsp brown sugar
+        - 1.5 tbsp rice vinegar
+        - 1.5 tsp sesame oil
+        - 15 g neutral oil
+    </Variant>
+
+    <Variant name="Honey Gochujang">
+        - 50 g water
+        - 50 g honey
+        - 50 g gochujang
+        - 30 g soy sauce
+        - 20 g rice vinegar
+        - 10 g neutral oil
+        - 5 g toasted sesame oil
+        - 3 garlic cloves, crushed
+    </Variant>
+</Variants>

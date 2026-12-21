@@ -61,7 +61,7 @@ export const Ingredients = ({ children, title }: IngredientsProps) => {
   return (
     <>
       <div className="lg:col-span-1">
-        <div className="rounded-lg lg:sticky lg:top-10 lg:h-fit">
+        <div className="lg:sticky lg:top-10 lg:h-fit">
           <h2
             className="mt-0 mb-4 text-3xl font-bold leading-tight tracking-tight text-light-900 dark:text-dark-100"
             id={slug}
@@ -107,6 +107,54 @@ export const Steps = ({ children, title }: StepsProps) => {
       <div className="prose-headings:font-semibold prose-headings:text-dark-900 prose-p:text-base prose-p:leading-relaxed prose-ol:mt-4 prose-ol:list-decimal prose-ol:text-base prose-ol:leading-relaxed prose-ul:mt-4 prose-ul:list-disc prose-ul:text-base prose-ul:leading-relaxed dark:prose-headings:text-white">
         {children}
       </div>
+    </div>
+  );
+};
+
+interface VariantsProps {
+  children: ReactNode;
+  title?: string;
+}
+
+export const Variants = ({ children, title }: VariantsProps) => {
+  title = title ?? "Variants";
+  const slug = createSlug(title);
+
+  return (
+    <div className="mt-8 border-t border-light-200 pt-8 dark:border-dark-700 lg:col-span-3">
+      <h2
+        className="mt-0 mb-4 text-3xl font-bold text-light-900 dark:text-dark-100"
+        id={slug}
+      >
+        {title}
+        <a href={"#" + slug} aria-hidden="true" tabIndex={-1}>
+          <span className="icon icon-link" />
+        </a>
+      </h2>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {children}
+      </div>
+    </div>
+  );
+};
+
+interface VariantProps {
+  children: ReactNode;
+  name: string;
+}
+
+export const Variant = ({ children, name }: VariantProps) => {
+  const slug = createSlug(name);
+
+  return (
+    <div className="rounded-lg border border-light-200 px-5 py-4 dark:border-dark-700">
+      <h3 className="mt-0 mb-2 text-xl font-semibold" id={slug}>
+        {name}
+        <a href={"#" + slug} aria-hidden="true" tabIndex={-1}>
+          <span className="icon icon-link" />
+        </a>
+      </h3>
+      <div className="text-base leading-relaxed prose-ul:my-0">{children}</div>
     </div>
   );
 };
