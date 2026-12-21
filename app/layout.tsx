@@ -62,8 +62,6 @@ export const metadata: Metadata = {
   },
 
   metadataBase: new URL(
-    process.env.CF_PAGES_URL ||
-    `https://${process.env.VERCEL_URL}` ||
     process.env.NODE_ENV === "development"
       ? `http://localhost:${process.env.PORT || 3000}`
       : siteMetadata.siteUrl,
@@ -74,7 +72,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${source_code_pro.variable}`}
+      className={source_code_pro.variable}
       suppressHydrationWarning
     >
       <body className="bg-white text-light-900 antialiased dark:bg-dark-900 dark:text-dark-50">

@@ -1,14 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 
-const ThemeSwitch = () => {
-  const [mounted, setMounted] = useState(false);
-  const { theme, setTheme, resolvedTheme } = useTheme();
+const subscribe = () => () => {};
 
-  // When mounted on client, now we can show the UI
-  useEffect(() => setMounted(true), []);
+const ThemeSwitch = () => {
+  // The theme is only known in the browser, so this is false in the static HTML
+  // and during hydration, then true
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+  const { theme, setTheme, resolvedTheme } = useTheme();
 
   return (
     <button

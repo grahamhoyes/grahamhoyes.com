@@ -30,7 +30,7 @@ const RecipeCard = ({ recipe }: RecipeCardProps) => {
             {recipe.title}
           </h3>
         </Link>
-        <p className="line-clamp-2 mb-4 flex-grow text-gray-600 dark:text-gray-300">
+        <p className="mb-4 flex-grow text-gray-600 dark:text-gray-300">
           {recipe.description}
         </p>
         {(recipe.activeTime || recipe.totalTime) && (
