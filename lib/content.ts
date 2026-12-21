@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import matter from "gray-matter";
 import { remark } from "remark";
 import {
@@ -7,7 +5,16 @@ import {
   type Toc,
 } from "pliny/mdx-plugins/remark-toc-headings.js";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+// Source of every content file, by project-absolute path. Importing them
+// rather than reading from disk enables hot-reload in development.
+const sources = import.meta.glob<string>("/data/**/*.{md,mdx}", {
+  // A Turbopack rule in next.config.mjs exports the raw text (for frontmatter
+  // and TOC) for imports with the `?raw` query. Without it, the MDX loader
+  // would compile each file into a component.
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
 // Frontmatter field types, and what they are loaded as
 interface FieldTypes {
@@ -100,11 +107,10 @@ const parseFrontmatter = <S extends Schema>(
   return fields as Frontmatter<S>;
 };
 
-// All files in the data directory, shallowest first then by name. Anything
+// Paths relative to the data directory, shallowest first then by name. Anything
 // starting with a dot is excluded.
-const dataFiles = fs
-  .readdirSync(DATA_DIR, { recursive: true, encoding: "utf8" })
-  .map((file) => file.split(path.sep))
+const filePaths = Object.keys(sources)
+  .map((key) => key.replace("/data/", "").split("/"))
   .filter((parts) => !parts.some((part) => part.startsWith(".")))
   .sort((a, b) => a.length - b.length || (a.join("/") < b.join("/") ? -1 : 1))
   .map((parts) => parts.join("/"));
@@ -113,7 +119,7 @@ const loadDocument = <S extends Schema>(
   filePath: string,
   schema: S,
 ): Document<S> => {
-  const source = fs.readFileSync(path.join(DATA_DIR, filePath), "utf8");
+  const source = sources[`/data/${filePath}`];
 
   let file: matter.GrayMatterFile<string>;
   try {
@@ -146,6 +152,6 @@ export const loadCollection = <S extends Schema>(
   pattern: RegExp,
   schema: S,
 ): Document<S>[] =>
-  dataFiles
+  filePaths
     .filter((filePath) => pattern.test(filePath))
     .map((filePath) => loadDocument(filePath, schema));

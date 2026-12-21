@@ -17,8 +17,6 @@ const RecipesPage = () => {
     .map(({ category }) => category)
     .slice(0, 5);
 
-  console.log(topCategories);
-
   return (
     <Page title="Recipes">
       <section className="py-4">
