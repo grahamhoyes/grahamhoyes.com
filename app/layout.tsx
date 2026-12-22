@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     siteName: "grahamhoyes.com",
     images: [
       {
-        url: "/static/images/twitter-card.png",
+        url: "/static/images/social-card.jpg",
         width: 1200,
         height: 600,
       },
