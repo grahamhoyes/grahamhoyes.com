@@ -30,7 +30,6 @@ interface PageProps {
   className?: string;
   noDivide?: boolean;
   noContentPadding?: boolean;
-  fullWidth?: boolean;
   metaExtra?: ReactNode;
 }
 

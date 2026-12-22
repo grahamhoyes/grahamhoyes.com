@@ -18,7 +18,6 @@
       "@/app/*": ["./app/*"],
       "@/components/*": ["./components/*"],
       "@/data/*": ["./data/*"],
-      "@/layouts/*": ["./layouts/*"],
       "@/lib/*": ["./lib/*"],
       "@/css/*": ["./css/*"],
       "@/public/*": ["./public/*"],

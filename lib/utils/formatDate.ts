@@ -19,23 +19,6 @@ const formatDate = (date: string | Date) => {
 export default formatDate;
 
 /**
- * Format a date string or Date object into an ISO 8601 date string in UTC.
- * @param date
- */
-export const isoUtcDate = (date: string | Date): string => {
-  const options: Intl.DateTimeFormatOptions = {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    timeZone: "UTC",
-  };
-  return new Date(date).toLocaleDateString("iso", options);
-};
-
-/**
  * Convert a date that is assumed to have been constructed in the given
  * timezone to UTC.
  *

@@ -11,11 +11,3 @@ export const titleCase = (str: string) => {
 export const createSlug = (text: string): string => {
   return slugify(text, { lower: true, strict: true, trim: true });
 };
-
-export const createSlugMap = (text: string[]): Map<string, string> => {
-  const slugMap = new Map<string, string>();
-  text.forEach((t) => {
-    slugMap.set(createSlug(t), t);
-  });
-  return slugMap;
-};

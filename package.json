@@ -50,7 +50,6 @@
     "remark-math": "^6.0.0",
     "sharp": "^0.35.6",
     "slugify": "^1.6.9",
-    "smoothscroll-polyfill": "^0.4.4",
     "tailwindcss": "^3.4.19",
     "unist-util-visit": "^5.2.0"
   },
@@ -63,18 +62,13 @@
     "@types/react": "19.3.4",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
     "@typescript-eslint/parser": "^8.76.0",
-    "dedent": "^1.7.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "eslint-config-prettier": "^10.2.0",
-    "file-loader": "^6.0.0",
     "globals": "^17.15.0",
-    "globby": "17.0.0",
     "husky": "^9.1.7",
-    "inquirer": "^16.0.1",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
-    "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6.0.3"
   },
   "lint-staged": {

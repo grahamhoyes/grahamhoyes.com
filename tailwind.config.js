@@ -10,7 +10,6 @@ module.exports = {
   content: [
     "./app/**/*.(js|tsx|mdx)",
     "./components/**/*.(js|tsx)",
-    "./layouts/**/*.(js|tsx)",
     "./lib/**/*.(js|tsx)",
     "./data/**/*.mdx",
   ],
@@ -36,16 +35,6 @@ module.exports = {
         dark: colors.zinc,
         // Secondary color scheme for light mode
         light: colors.neutral,
-      },
-      // Standard heading styles for consistency across the site
-      heading: {
-        h1: "text-4xl font-extrabold leading-tight tracking-tight text-light-900 dark:text-dark-100",
-        h2: "text-3xl font-bold leading-tight tracking-tight text-light-900 dark:text-dark-100",
-        h3: "text-2xl font-semibold leading-tight text-light-900 dark:text-dark-100",
-        h4: "text-xl font-semibold leading-tight text-light-900 dark:text-dark-100",
-        h5: "text-lg font-semibold leading-tight text-light-900 dark:text-dark-100",
-        h6: "text-base font-semibold leading-tight text-light-900 dark:text-dark-100",
-        meta: "text-sm text-light-600 dark:text-dark-400",
       },
       typography: (theme) => ({
         DEFAULT: {
