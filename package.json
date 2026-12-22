@@ -8,8 +8,8 @@
     "check:eslint": "eslint . --max-warnings=0",
     "check:prettier": "prettier --check .",
     "dev": "next dev",
-    "lint": "npm run check:eslint && npm run check:prettier",
-    "fix": "npm run fix:eslint && npm run fix:prettier",
+    "lint": "pnpm run check:eslint && pnpm run check:prettier",
+    "fix": "pnpm run fix:eslint && pnpm run fix:prettier",
     "fix:eslint": "eslint . --fix",
     "fix:prettier": "prettier --write .",
     "prepare": "husky",
@@ -31,6 +31,7 @@
     "hast-util-to-string": "^3.0.1",
     "image-size": "2.4.0",
     "js-yaml": "^5.6.1",
+    "katex": "^0.16.22",
     "next": "16.5.3",
     "next-themes": "^0.4.6",
     "postcss": "^8.5.35",
@@ -81,7 +82,5 @@
       "prettier --write"
     ]
   },
-  "overrides": {
-    "@types/react": "19.3.4"
-  }
+  "packageManager": "pnpm@11.5.2"
 }

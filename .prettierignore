@@ -2,3 +2,4 @@
 out/
 .vercel/
 data/**/*.mdx
+pnpm-lock.yaml
