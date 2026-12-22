@@ -137,6 +137,14 @@ const loadDocument = <S extends Schema>(
 };
 
 /**
+ * The body of a content file, without its frontmatter.
+ *
+ * @param filePath File path relative to the document directory
+ */
+export const loadBody = (filePath: string): string =>
+  matter(sources[`/data/${filePath}`], {}).content;
+
+/**
  * Load the files in the data directory whose path matches the pattern, and
  * validate their frontmatter against the schema
  */

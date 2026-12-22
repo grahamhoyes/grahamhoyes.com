@@ -113,6 +113,9 @@ const config = () => {
       // plugins could result in stale content if the cache is enabled.
       turbopackFileSystemCacheForBuild: false,
     },
+    allowedDevOrigins: process.env.DEV_ORIGINS
+      ? process.env.DEV_ORIGINS.split(",")
+      : [],
   };
 
   return plugins.reduce((cfg, plugin) => plugin(cfg), nextConfig);

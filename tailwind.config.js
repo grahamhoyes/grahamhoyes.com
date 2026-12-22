@@ -228,6 +228,13 @@ module.exports = {
       }),
     },
   },
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  plugins: [require("@tailwindcss/forms"), require("@tailwindcss/typography")],
+  plugins: [
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    require("@tailwindcss/forms"),
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    require("@tailwindcss/typography"),
+    // Devices with a mouse or trackpad, which likely have a keyboard too
+    ({ addVariant }) =>
+      addVariant("mouse", "@media (hover: hover) and (pointer: fine)"),
+  ],
 };

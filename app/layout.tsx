@@ -15,6 +15,7 @@ import headerNavLinks from "@/data/headerNavLinks";
 import Providers from "app/Providers";
 import Link from "@/components/Link";
 import ThemeSwitch from "@/components/ThemeSwitch";
+import { SearchButton } from "@/components/Search";
 import MobileNav from "@/components/MobileNav";
 import Footer from "@/components/Footer";
 
@@ -114,6 +115,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                     </Link>
                   ))}
                 </div>
+                <SearchButton />
                 <ThemeSwitch />
                 <MobileNav />
               </div>

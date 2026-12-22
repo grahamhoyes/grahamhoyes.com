@@ -3,6 +3,8 @@
 import { ThemeProvider } from "next-themes";
 import { ReactNode } from "react";
 
+import { SearchProvider } from "@/components/Search";
+
 interface ClientLayoutWrapperProps {
   children: ReactNode;
   defaultTheme: string;
@@ -14,7 +16,7 @@ interface ClientLayoutWrapperProps {
 const Providers = ({ children, defaultTheme }: ClientLayoutWrapperProps) => {
   return (
     <ThemeProvider attribute="class" defaultTheme={defaultTheme}>
-      {children}
+      <SearchProvider>{children}</SearchProvider>
     </ThemeProvider>
   );
 };
