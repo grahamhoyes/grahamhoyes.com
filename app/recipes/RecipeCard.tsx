@@ -11,8 +11,10 @@ interface RecipeCardProps {
 }
 
 const RecipeCard = ({ recipe }: RecipeCardProps) => {
+  const href = `/recipes/${recipe.slug}`;
+
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-md dark:bg-dark-800">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-md dark:bg-dark-800">
       {recipe.thumbnail && (
         <div className="h-48 w-full flex-shrink-0">
           <Image
@@ -25,11 +27,12 @@ const RecipeCard = ({ recipe }: RecipeCardProps) => {
         </div>
       )}
       <div className="flex flex-grow flex-col p-4">
-        <Link href={`/recipes/${recipe.slug}`} className="group">
-          <h3 className="mb-2 text-xl font-semibold transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400">
+        <h3 className="peer mb-2 text-xl font-semibold transition-colors hover:text-blue-600 dark:hover:text-blue-400">
+          {/* The ::after overlay stretches this link over the whole card */}
+          <Link href={href} className="after:absolute after:inset-0">
             {recipe.title}
-          </h3>
-        </Link>
+          </Link>
+        </h3>
         <p className="mb-4 flex-grow text-gray-600 dark:text-gray-300">
           {recipe.description}
         </p>
@@ -59,18 +62,18 @@ const RecipeCard = ({ recipe }: RecipeCardProps) => {
             <Link
               key={category}
               href={`/recipes/category/${createSlug(category)}`}
-              className="rounded bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-800 transition-colors hover:bg-blue-200 dark:bg-blue-200 dark:text-blue-800 dark:hover:bg-blue-300"
+              className="relative z-10 rounded bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-800 transition-colors hover:bg-blue-200 dark:bg-blue-200 dark:text-blue-800 dark:hover:bg-blue-300"
             >
               {titleCase(category)}
             </Link>
           ))}
         </div>
-        <Link
-          href={`/recipes/${recipe.slug}`}
-          className="mt-auto inline-flex items-center text-blue-600 transition-colors hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+        <span
+          aria-hidden="true"
+          className="mt-auto inline-flex items-center text-blue-600 transition-colors peer-hover:text-blue-800 dark:text-blue-400 dark:peer-hover:text-blue-300"
         >
           View Recipe <ArrowRightIcon className="ml-1 h-4 w-4" />
-        </Link>
+        </span>
       </div>
     </div>
   );

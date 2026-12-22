@@ -8,9 +8,9 @@ module.exports = {
     optimizeUniversalDefaults: true,
   },
   content: [
-    "./app/**/*.(js|tsx|mdx)",
-    "./components/**/*.(js|tsx)",
-    "./lib/**/*.(js|tsx)",
+    "./app/**/*.{js,tsx,mdx}",
+    "./components/**/*.{js,tsx}",
+    "./lib/**/*.{js,tsx}",
     "./data/**/*.mdx",
   ],
   darkMode: "class",
