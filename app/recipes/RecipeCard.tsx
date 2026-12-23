@@ -14,7 +14,9 @@ const RecipeCard = ({ recipe }: RecipeCardProps) => {
   const href = `/recipes/${recipe.slug}`;
 
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-md dark:bg-dark-800">
+    // Dark doesn't need a border, but it intentionally has one with the same color as the background
+    // to prevent a layout shift when toggling theme
+    <div className="relative flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-md dark:bg-dark-800 border border-light-100 dark:border-dark-800">
       {recipe.thumbnail && (
         <div className="h-48 w-full flex-shrink-0">
           <Image
